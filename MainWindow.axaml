@@ -1,9 +1,66 @@
+
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d"
         x:Class="prnaseleniepch.MainWindow"
-        Title="prnaseleniepch">
-    Welcome to Avalonia!
+        Title="Прогноз численности населения"
+        Width="750"
+        Height="600"
+        MinWidth="650"
+        MinHeight="500">
+
+    <Grid RowDefinitions="Auto,*" Margin="20">
+
+        <TextBlock Grid.Row="0" Text="Прогноз численности населения области" FontSize="25" FontWeight="Bold" HorizontalAlignment="Center" Margin="10"/>
+
+        <StackPanel Grid.Row="1" Spacing="12" Margin="20">
+
+            <TextBlock Text="Исходные данные" FontSize="20" FontWeight="Bold"/>
+
+            <TextBlock Text="Название области:"/>
+
+            <TextBox x:Name="InputRegion" Watermark="Введите название области" Width="350" HorizontalAlignment="Left"/>
+
+            <TextBlock Text="Текущее население (тыс. чел.):"/>
+
+            <TextBox x:Name="InputPopulation" Watermark="Введите численность населения" Width="350" HorizontalAlignment="Left"/>
+
+            <TextBlock Text="Годовой прирост населения (%):"/>
+
+            <Slider x:Name="GrowthSlider" Minimum="-10" Maximum="20" Value="0" Width="350" HorizontalAlignment="Left"/>
+
+            <TextBlock Text="Выбранный прирост: 0%" FontWeight="Bold"/>
+
+            <TextBlock Text="Выберите срок прогноза:" FontWeight="Bold" Margin="0,10,0,0"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="20">
+
+                <RadioButton x:Name="Year1Radio" Content="Через 1 год" IsChecked="True"/>
+
+                <RadioButton x:Name="Year3Radio" Content="Через 3 года"/>
+
+                <RadioButton x:Name="Year5Radio" Content="Через 5 лет"/>
+
+            </StackPanel>
+
+            <TextBlock Text="Результат:" FontSize="18" FontWeight="Bold" Margin="0,10,0,0"/>
+
+            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="15" MinHeight="80">
+
+                <TextBlock x:Name="ResultText" Text="Здесь будет результат прогноза" TextWrapping="Wrap" FontSize="16"/>
+
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15" Margin="0,15,0,0">
+
+                <Button x:Name="CalculateButton" Content="Рассчитать" Width="140" Height="40"/>
+
+                <Button x:Name="ClearButton" Content="Очистить" Width="140" Height="40"/>
+
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
 </Window>
