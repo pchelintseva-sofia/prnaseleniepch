@@ -1,4 +1,3 @@
-
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System;
@@ -13,6 +12,8 @@ namespace prnaseleniepch
             InitializeComponent();
 
             GrowthSlider.ValueChanged += GrowthSlider_ValueChanged;
+
+
         }
 
         // Отображение выбранного процента прироста
@@ -113,5 +114,82 @@ namespace prnaseleniepch
 
             ResultText.Text = "Здесь будет результат прогноза.";
         }
+        // Выход из программы
+        // Открытие параметров программы
+        private void SettingsMenuItem_Click(object? sender, RoutedEventArgs e)
+        {
+            ShowInfoWindow(
+                "Параметры программы",
+                "Здесь будут находиться параметры программы.");
+        }
+        private void ExitMenuItem_Click(
+            object? sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        // Открытие окна "О программе"
+        private void AboutMenuItem_Click(object? sender, RoutedEventArgs e)
+        {
+            var aboutWindow = new AboutWindow();
+            aboutWindow.ShowDialog(this);
+        }
+
+// Открытие справки
+private void HelpMenuItem_Click(
+    object? sender,
+    RoutedEventArgs e)
+{
+    ShowInfoWindow(
+        "Справка",
+        "Инструкция по использованию:\n\n" +
+        "1. Введите название области.\n" +
+        "2. Введите текущее население.\n" +
+        "3. Выберите процент прироста.\n" +
+        "4. Выберите срок прогноза.\n" +
+        "5. Нажмите кнопку «Рассчитать».");
+}
+
+// Создание информационного окна
+private void ShowInfoWindow(string title, string message)
+{
+    var window = new Window
+    {
+        Title = title,
+        Width = 380,
+        Height = 280,
+        WindowStartupLocation = WindowStartupLocation.CenterOwner,
+
+        Content = new StackPanel
+        {
+            Margin = new Avalonia.Thickness(20),
+            Spacing = 15,
+
+            Children =
+            {
+                new TextBlock
+                {
+                    Text = message,
+                    FontSize = 15,
+                    TextWrapping = Avalonia.Media.TextWrapping.Wrap
+                },
+
+                new Button
+                {
+                    Content = "Закрыть",
+                    HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+                    Width = 100
+                }
+            }
+        }
+    };
+
+    var panel = (StackPanel)window.Content!;
+    var closeButton = (Button)panel.Children[1];
+    closeButton.Click += (_, _) => window.Close();
+
+    window.ShowDialog(this);
+}
+
     }
 }
