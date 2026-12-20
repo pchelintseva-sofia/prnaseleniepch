@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="prnaseleniepch.SettingsWindow"
+        Title="Настройки программы"
+        Width="350"
+        Height="390"
+        MinWidth="350"
+        MaxWidth="350"
+        MinHeight="390"
+        MaxHeight="390"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="20" Spacing="12">
+
+        <TextBlock Text="Настройки программы"
+                   FontSize="20"
+                   FontWeight="Bold"/>
+
+        <TextBlock Text="Выберите ширину главного окна:"/>
+
+        <ScrollViewer Height="240"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel x:Name="WidthOptionsPanel"
+                        Spacing="8">
+
+                <CheckBox Content="750 пикселей"/>
+                <CheckBox Content="800 пикселей"/>
+                <CheckBox Content="900 пикселей"/>
+                <CheckBox Content="1024 пикселя"/>
+                <CheckBox Content="1200 пикселей"/>
+                <CheckBox Content="1280 пикселей"/>
+                <CheckBox Content="1366 пикселей"/>
+                <CheckBox Content="1440 пикселей"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Content="Применить"
+                Width="130"
+                HorizontalAlignment="Center"
+                Click="ApplyButton_Click"/>
+
+    </StackPanel>
+</Window>
