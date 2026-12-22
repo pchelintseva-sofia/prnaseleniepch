@@ -1,17 +1,17 @@
+
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="using:prnaseleniepch"
+        x:Class="prnaseleniepch.MainWindow"
         x:DataType="local:MainWindow"
         mc:Ignorable="d"
-        x:Class="prnaseleniepch.MainWindow"
         Title="Прогноз численности населения"
         Width="750"
         Height="600"
         MinWidth="650"
         MinHeight="500">
-
 
     <Grid RowDefinitions="Auto,Auto,*"
           Margin="20">
@@ -24,17 +24,23 @@
                           Click="SettingsMenuItem_Click"/>
             </MenuItem>
 
-            <MenuItem Header="Программа">
-                <MenuItem Header="О программе"
-                          Click="AboutMenuItem_Click"/>
+            <MenuItem Header="Расчёт населения">
 
-                <MenuItem Header="Выход"
-                          Click="ExitMenuItem_Click"/>
-            </MenuItem>
+                <MenuItem x:Name="Year1MenuItem"
+                          Header="Через 1 год"
+                          ToggleType="Radio"
+                          Click="Year1MenuItem_Click"/>
 
-            <MenuItem Header="Справка">
-                <MenuItem Header="Как пользоваться программой"
-                          Click="HelpMenuItem_Click"/>
+                <MenuItem x:Name="Year3MenuItem"
+                          Header="Через 3 года"
+                          ToggleType="Radio"
+                          Click="Year3MenuItem_Click"/>
+
+                <MenuItem x:Name="Year5MenuItem"
+                          Header="Через 5 лет"
+                          ToggleType="Radio"
+                          Click="Year5MenuItem_Click"/>
+
             </MenuItem>
 
         </Menu>
@@ -47,7 +53,7 @@
                    HorizontalAlignment="Center"
                    Margin="10"/>
 
-        <!-- Основная часть программы -->
+        <!-- Основная часть -->
         <ScrollViewer Grid.Row="2"
                       VerticalScrollBarVisibility="Auto">
 
@@ -74,32 +80,21 @@
 
                 <!-- Годовой прирост -->
                 <StackPanel Spacing="8">
-                <TextBlock Text="Годовой прирост населения (%)" FontSize="16" FontWeight="Bold"/>
 
-                <TextBox Text="{Binding Growth, Mode=TwoWay}" Width="150" HorizontalAlignment="Left" PlaceholderText="Введите от -10 до 20"/>
+                    <TextBlock Text="Годовой прирост населения (%)"
+                               FontSize="16"
+                               FontWeight="Bold"/>
 
-                <TextBlock Text="Допустимый диапазон: от -10 до 20%" FontSize="12" Opacity="0.7"/>
-                </StackPanel>
+                    <TextBlock Text="{Binding Growth, StringFormat='Текущий прирост: {0:F0}%'}"
+                               FontSize="14"/>
 
-                <!-- Срок прогноза -->
-                <TextBlock Text="Выберите срок прогноза:"
-                           FontWeight="Bold"
-                           Margin="0,10,0,0"/>
-
-                <StackPanel Orientation="Horizontal"
-                            Spacing="20">
-
-                    <RadioButton Content="Через 1 год"
-                                 GroupName="ForecastYear"
-                                 IsChecked="{Binding Year1Selected, Mode=TwoWay}"/>
-
-                    <RadioButton Content="Через 3 года"
-                                 GroupName="ForecastYear"
-                                 IsChecked="{Binding Year3Selected, Mode=TwoWay}"/>
-
-                    <RadioButton Content="Через 5 лет"
-                                 GroupName="ForecastYear"
-                                 IsChecked="{Binding Year5Selected, Mode=TwoWay}"/>
+                    <Slider Minimum="-10"
+                            Maximum="20"
+                            TickFrequency="1"
+                            IsSnapToTickEnabled="True"
+                            Value="{Binding Growth, Mode=TwoWay}"
+                            Width="350"
+                            HorizontalAlignment="Left"/>
 
                 </StackPanel>
 
@@ -121,7 +116,7 @@
 
                 </Border>
 
-                <!-- Кнопка только для очистки -->
+                <!-- Очистка -->
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Center"
                             Spacing="15"
@@ -139,5 +134,4 @@
         </ScrollViewer>
 
     </Grid>
-
 </Window>

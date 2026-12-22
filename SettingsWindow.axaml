@@ -1,47 +1,99 @@
+
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="prnaseleniepch.SettingsWindow"
         Title="Настройки программы"
-        Width="350"
-        Height="390"
-        MinWidth="350"
-        MaxWidth="350"
-        MinHeight="390"
-        MaxHeight="390"
-        CanResize="False"
+        Width="450"
+        Height="650"
+        MinWidth="400"
+        MinHeight="400"
+        MaxWidth="450"
+        CanResize="True"
         WindowStartupLocation="CenterOwner">
 
-    <StackPanel Margin="20" Spacing="12">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Margin="25">
 
-        <TextBlock Text="Настройки программы"
-                   FontSize="20"
-                   FontWeight="Bold"/>
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0"
+                   Text="Настройки программы"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
 
-        <TextBlock Text="Выберите ширину главного окна:"/>
-
-        <ScrollViewer Height="240"
+        <!-- Основная часть с прокруткой -->
+        <ScrollViewer Grid.Row="1"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled">
 
-            <StackPanel x:Name="WidthOptionsPanel"
-                        Spacing="8">
+            <StackPanel Spacing="15">
 
-                <CheckBox Content="750 пикселей"/>
-                <CheckBox Content="800 пикселей"/>
-                <CheckBox Content="900 пикселей"/>
-                <CheckBox Content="1024 пикселя"/>
-                <CheckBox Content="1200 пикселей"/>
-                <CheckBox Content="1280 пикселей"/>
-                <CheckBox Content="1366 пикселей"/>
-                <CheckBox Content="1440 пикселей"/>
+                <!-- Выбор ширины -->
+                <TextBlock Text="Ширина главного окна"
+                           FontSize="17"
+                           FontWeight="Bold"/>
+
+                <TextBlock Text="Выберите подходящую ширину окна:"
+                           FontSize="14"/>
+
+                <Border BorderBrush="Gray"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12">
+
+                    <StackPanel x:Name="WidthOptionsPanel"
+                                Spacing="12">
+
+                        <CheckBox Content="750 пикселей"/>
+                        <CheckBox Content="800 пикселей"/>
+                        <CheckBox Content="900 пикселей"/>
+                        <CheckBox Content="1024 пикселя"/>
+                        <CheckBox Content="1200 пикселей"/>
+                        <CheckBox Content="1280 пикселей"/>
+                        <CheckBox Content="1366 пикселей"/>
+                        <CheckBox Content="1440 пикселей"/>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- Выбор цвета -->
+                <TextBlock Text="Цвет главного окна"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           Margin="0,10,0,0"/>
+
+                <TextBlock Text="Выберите цвет фона:"
+                           FontSize="14"/>
+
+                <Border BorderBrush="Gray"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12">
+
+                    <StackPanel x:Name="ColorOptionsPanel"
+                                Spacing="12">
+
+                        <CheckBox Content="Белый"/>
+                        <CheckBox Content="Голубой"/>
+                        <CheckBox Content="Зелёный"/>
+                        <CheckBox Content="Розовый"/>
+                        <CheckBox Content="Серый"/>
+                        <CheckBox Content="Тёмный"/>
+
+                    </StackPanel>
+                </Border>
 
             </StackPanel>
         </ScrollViewer>
 
-        <Button Content="Применить"
-                Width="130"
+        <!-- Кнопка применения -->
+        <Button Grid.Row="2"
+                Content="Применить"
+                Width="150"
+                Height="40"
                 HorizontalAlignment="Center"
+                Margin="0,20,0,0"
                 Click="ApplyButton_Click"/>
 
-    </StackPanel>
+    </Grid>
 </Window>

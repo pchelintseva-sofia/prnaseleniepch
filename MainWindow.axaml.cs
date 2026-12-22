@@ -1,5 +1,7 @@
+
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using System;
 using System.ComponentModel;
 using System.Globalization;
@@ -17,11 +19,17 @@ namespace prnaseleniepch
             remove => _propertyChanged -= value;
         }
 
+        // Текущий цвет окна
+        private string _selectedColor = "Голубой";
+
         private void OnPropertyChanged(
-    [CallerMemberName] string? propertyName = null)
+            [CallerMemberName] string? propertyName = null)
         {
-            _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            _propertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(propertyName));
         }
+
         // Название области
         private string _regionName = "";
 
@@ -66,12 +74,9 @@ namespace prnaseleniepch
 
                 _growth = value;
                 OnPropertyChanged();
-               
                 CalculateForecast();
             }
         }
-
-       
 
         // Прогноз на 1 год
         private bool _year1Selected = true;
@@ -92,6 +97,7 @@ namespace prnaseleniepch
                     Year5Selected = false;
                 }
 
+                UpdateMenuSelection();
                 CalculateForecast();
             }
         }
@@ -115,6 +121,7 @@ namespace prnaseleniepch
                     Year5Selected = false;
                 }
 
+                UpdateMenuSelection();
                 CalculateForecast();
             }
         }
@@ -138,12 +145,14 @@ namespace prnaseleniepch
                     Year3Selected = false;
                 }
 
+                UpdateMenuSelection();
                 CalculateForecast();
             }
         }
 
         // Результат расчёта
-        private string _result = "Введите исходные данные для прогноза.";
+        private string _result =
+            "Введите исходные данные для прогноза.";
 
         public string Result
         {
@@ -162,10 +171,50 @@ namespace prnaseleniepch
         {
             InitializeComponent();
 
-            // Подключение Binding
             DataContext = this;
 
+            ApplyWindowColor("Голубой");
+
+            UpdateMenuSelection();
+
             CalculateForecast();
+        }
+
+        // Обновление отметки выбранного периода
+        private void UpdateMenuSelection()
+        {
+            if (Year1MenuItem == null ||
+                Year3MenuItem == null ||
+                Year5MenuItem == null)
+                return;
+
+            Year1MenuItem.IsChecked = Year1Selected;
+            Year3MenuItem.IsChecked = Year3Selected;
+            Year5MenuItem.IsChecked = Year5Selected;
+        }
+
+        // Выбор прогноза на 1 год
+        private void Year1MenuItem_Click(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            Year1Selected = true;
+        }
+
+        // Выбор прогноза на 3 года
+        private void Year3MenuItem_Click(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            Year3Selected = true;
+        }
+
+        // Выбор прогноза на 5 лет
+        private void Year5MenuItem_Click(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            Year5Selected = true;
         }
 
         // Автоматический расчёт населения
@@ -174,21 +223,30 @@ namespace prnaseleniepch
             string region = RegionName;
             string populationText = PopulationText;
 
-            if (string.IsNullOrWhiteSpace(region) || string.IsNullOrWhiteSpace(populationText))
+            if (string.IsNullOrWhiteSpace(region) ||
+                string.IsNullOrWhiteSpace(populationText))
             {
-                Result = "Введите название области и численность населения.";
+                Result =
+                    "Введите название области и численность населения.";
                 return;
             }
 
-            if (!double.TryParse(populationText, NumberStyles.Float, CultureInfo.CurrentCulture, out double population) || !double.IsFinite(population))
+            if (!double.TryParse(
+                populationText,
+                NumberStyles.Float,
+                CultureInfo.CurrentCulture,
+                out double population) ||
+                !double.IsFinite(population))
             {
-                Result = "Ошибка: введите корректное числовое значение.";
+                Result =
+                    "Ошибка: введите корректное числовое значение.";
                 return;
             }
 
             if (population <= 0)
             {
-                Result = "Ошибка: население должно быть больше нуля.";
+                Result =
+                    "Ошибка: население должно быть больше нуля.";
                 return;
             }
 
@@ -208,7 +266,8 @@ namespace prnaseleniepch
             }
             else
             {
-                Result = "Выберите срок прогноза.";
+                Result =
+                    "Выберите срок прогноза в меню «Расчёт населения».";
                 return;
             }
 
@@ -216,129 +275,113 @@ namespace prnaseleniepch
 
             if (growth < -10 || growth > 20)
             {
-                Result = "Ошибка: прирост должен быть от -10% до 20%.";
+                Result =
+                    "Ошибка: прирост должен быть от -10% до 20%.";
                 return;
             }
 
-            // Формула расчёта
-            double forecast = population * Math.Pow(1 + growth / 100, years);
+            // Формула прогноза
+            double forecast =
+                population * Math.Pow(1 + growth / 100, years);
 
             if (!double.IsFinite(forecast))
             {
-                Result = "Ошибка: невозможно выполнить расчёт.";
+                Result =
+                    "Ошибка: невозможно выполнить расчёт.";
                 return;
             }
+
+            // Правильное склонение слова "год"
+            string period = years switch
+            {
+                1 => "через 1 год",
+                3 => "через 3 года",
+                5 => "через 5 лет",
+                _ => $"через {years} лет"
+            };
 
             // Вывод результата
             Result =
                 $"Область: {region}\n" +
                 $"Текущее население: {population:F2} тыс. чел.\n" +
                 $"Годовой прирост: {growth:F1}%\n" +
-                $"Срок прогноза: {years} лет\n\n" +
+                $"Срок прогноза: {period}\n\n" +
                 $"Прогноз численности населения: " +
                 $"{forecast:F2} тыс. чел.";
         }
 
         // Очистка полей
-        private void ClearButton_Click(object? sender, RoutedEventArgs e)
+        private void ClearButton_Click(
+            object? sender,
+            RoutedEventArgs e)
         {
             RegionName = "";
             PopulationText = "";
             Growth = 0;
+
             Year1Selected = true;
 
-            Result = "Введите исходные данные для прогноза.";
+            Result =
+                "Введите исходные данные для прогноза.";
         }
 
-        // Настройки ширины окна
+        // Применение цвета главного окна
+        private void ApplyWindowColor(string color)
+        {
+            _selectedColor = color;
 
+            switch (color)
+            {
+                case "Белый":
+                    Background = Brushes.White;
+                    break;
+
+                case "Голубой":
+                    Background = Brushes.LightBlue;
+                    break;
+
+                case "Зелёный":
+                    Background = Brushes.LightGreen;
+                    break;
+
+                case "Розовый":
+                    Background = Brushes.LightPink;
+                    break;
+
+                case "Серый":
+                    Background = Brushes.LightGray;
+                    break;
+
+                case "Тёмный":
+                    Background = Brushes.DarkSlateGray;
+                    break;
+
+                default:
+                    Background = Brushes.White;
+                    break;
+            }
+        }
+
+        // Открытие настроек
         private void SettingsMenuItem_Click(
             object? sender,
             RoutedEventArgs e)
         {
-            // Создаём отдельное окно настроек
-            var settingsWindow = new SettingsWindow(Width);
+            var settingsWindow = new SettingsWindow(
+                Width,
+                _selectedColor);
 
-            // Получаем выбранную ширину
             settingsWindow.WidthSelected += newWidth =>
             {
                 Width = newWidth;
             };
 
-            // Открываем диалоговое окно
-            settingsWindow.ShowDialog(this);
-        }
-
-        // Выход из программы
-        private void ExitMenuItem_Click(object? sender, RoutedEventArgs e)
-        {
-            Close();
-        }
-
-        // О программе
-        private void AboutMenuItem_Click(object? sender, RoutedEventArgs e)
-        {
-            var aboutWindow = new AboutWindow();
-            aboutWindow.ShowDialog(this);
-        }
-
-        // Справка
-        private void HelpMenuItem_Click(object? sender, RoutedEventArgs e)
-        {
-            ShowInfoWindow(
-                "Справка",
-                "Инструкция по использованию:\n\n" +
-                "1. Введите название области.\n" +
-                "2. Введите текущее население.\n" +
-                "3. Выберите процент прироста.\n" +
-                "4. Выберите срок прогноза.\n\n" +
-                "Результат расчёта отображается автоматически " +
-                "при изменении исходных данных.");
-        }
-
-        // Информационное окно
-        private void ShowInfoWindow(string title, string message)
-        {
-            var window = new Window
+            settingsWindow.ColorSelected += color =>
             {
-                Title = title,
-                Width = 380,
-                Height = 280,
-
-                WindowStartupLocation = WindowStartupLocation.CenterOwner,
-
-                Content = new StackPanel
-                {
-                    Margin = new Avalonia.Thickness(20),
-                    Spacing = 15,
-
-                    Children =
-                    {
-                        new TextBlock
-                        {
-                            Text = message,
-                            FontSize = 15,
-                            TextWrapping = Avalonia.Media.TextWrapping.Wrap
-                        },
-
-                        new Button
-                        {
-                            Content = "Закрыть",
-
-                            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-
-                            Width = 100
-                        }
-                    }
-                }
+                ApplyWindowColor(color);
             };
 
-            var panel = (StackPanel)window.Content!;
-            var closeButton = (Button)panel.Children[1];
-
-            closeButton.Click += (_, _) => window.Close();
-
-            window.ShowDialog(this);
+            settingsWindow.ShowDialog(this);
         }
     }
 }
