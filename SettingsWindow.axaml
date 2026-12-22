@@ -6,7 +6,7 @@
         Width="450"
         Height="650"
         MinWidth="400"
-        MinHeight="400"
+        MinHeight="650"
         MaxWidth="450"
         CanResize="True"
         WindowStartupLocation="CenterOwner">
@@ -21,70 +21,58 @@
                    FontWeight="Bold"
                    Margin="0,0,0,20"/>
 
-        <!-- Основная часть с прокруткой -->
-        <ScrollViewer Grid.Row="1"
-                      VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled">
+        <!-- Основная часть -->
+        <StackPanel Grid.Row="1"
+                    Spacing="15">
 
-            <StackPanel Spacing="15">
+            <!-- Выбор ширины -->
+            <TextBlock Text="Ширина главного окна"
+                       FontSize="17"
+                       FontWeight="Bold"/>
 
-                <!-- Выбор ширины -->
-                <TextBlock Text="Ширина главного окна"
-                           FontSize="17"
-                           FontWeight="Bold"/>
+            <TextBlock Text="Выберите подходящую ширину окна:"
+                       FontSize="14"/>
 
-                <TextBlock Text="Выберите подходящую ширину окна:"
-                           FontSize="14"/>
+            <Border BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="12">
 
-                <Border BorderBrush="Gray"
-                        BorderThickness="1"
-                        CornerRadius="6"
-                        Padding="12">
+                <StackPanel x:Name="WidthOptionsPanel"
+                            Spacing="12">
 
-                    <StackPanel x:Name="WidthOptionsPanel"
-                                Spacing="12">
+                    <CheckBox Content="750 пикселей"/>
+                    <CheckBox Content="900 пикселей"/>
+                    <CheckBox Content="1200 пикселей"/>
 
-                        <CheckBox Content="750 пикселей"/>
-                        <CheckBox Content="800 пикселей"/>
-                        <CheckBox Content="900 пикселей"/>
-                        <CheckBox Content="1024 пикселя"/>
-                        <CheckBox Content="1200 пикселей"/>
-                        <CheckBox Content="1280 пикселей"/>
-                        <CheckBox Content="1366 пикселей"/>
-                        <CheckBox Content="1440 пикселей"/>
+                </StackPanel>
+            </Border>
 
-                    </StackPanel>
-                </Border>
+            <!-- Выбор цвета -->
+            <TextBlock Text="Цвет главного окна"
+                       FontSize="17"
+                       FontWeight="Bold"
+                       Margin="0,10,0,0"/>
 
-                <!-- Выбор цвета -->
-                <TextBlock Text="Цвет главного окна"
-                           FontSize="17"
-                           FontWeight="Bold"
-                           Margin="0,10,0,0"/>
+            <TextBlock Text="Выберите цвет фона:"
+                       FontSize="14"/>
 
-                <TextBlock Text="Выберите цвет фона:"
-                           FontSize="14"/>
+            <Border BorderBrush="Gray"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="12">
 
-                <Border BorderBrush="Gray"
-                        BorderThickness="1"
-                        CornerRadius="6"
-                        Padding="12">
+                <StackPanel x:Name="ColorOptionsPanel"
+                            Spacing="12">
 
-                    <StackPanel x:Name="ColorOptionsPanel"
-                                Spacing="12">
+                    <CheckBox Content="Белый"/>
+                    <CheckBox Content="Голубой"/>
+                    <CheckBox Content="Зелёный"/>
 
-                        <CheckBox Content="Белый"/>
-                        <CheckBox Content="Голубой"/>
-                        <CheckBox Content="Зелёный"/>
-                        <CheckBox Content="Розовый"/>
-                        <CheckBox Content="Серый"/>
-                        <CheckBox Content="Тёмный"/>
+                </StackPanel>
+            </Border>
 
-                    </StackPanel>
-                </Border>
-
-            </StackPanel>
-        </ScrollViewer>
+        </StackPanel>
 
         <!-- Кнопка применения -->
         <Button Grid.Row="2"

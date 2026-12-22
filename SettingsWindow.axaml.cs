@@ -62,7 +62,7 @@ namespace prnaseleniepch
             }
         }
 
-        // Разрешаем выбрать только одну ширину
+        // Выбор только одной ширины
         private void WidthCheckBox_Checked(
             object? sender,
             RoutedEventArgs e)
@@ -79,7 +79,7 @@ namespace prnaseleniepch
             }
         }
 
-        // Разрешаем выбрать только один цвет
+        // Выбор только одного цвета
         private void ColorCheckBox_Checked(
             object? sender,
             RoutedEventArgs e)
@@ -136,7 +136,6 @@ namespace prnaseleniepch
                 }
             }
 
-            // Закрытие окна настроек
             Close();
         }
     }
